@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070605;
+    color: #faf7f2;
+    direction: rtl;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 100, 0.09), transparent 65%), #070605;
+  }
+}
+
+/* Luxury subtle gold hairline shimmer */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 100, 0.65) 50%, transparent 100%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f8efd7 0%, #d4af64 48%, #b38939 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle luxury button sheen */
+.btn-gold {
+  @apply relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-sm bg-gold-400 px-6 py-3.5 text-sm font-bold text-obsidian-950 transition-all duration-300 hover:bg-gold-300 hover:shadow-gold active:scale-[0.98];
+}
+
+.btn-outline-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-gold-400/50 bg-transparent px-6 py-3.5 text-sm font-semibold text-gold-200 transition-all duration-300 hover:border-gold-300 hover:bg-gold-400/10 hover:text-gold-100 active:scale-[0.98];
+}
+
+/* Scroll reveal animation */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero subtle ambient drift */
+@keyframes slowFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-slow-float {
+  animation: slowFloat 6s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+
+.animate-wa-pulse {
+  animation: pulseSoft 2.6s infinite;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0c0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3122;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c19948;
+}
+
+/* Light glass topbar */
+.glass-nav {
+  background: rgba(10, 9, 8, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 175, 100, 0.16);
+}
